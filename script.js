@@ -1,7 +1,7 @@
 'use strict';
 
 /* ==========================================================================
-   CleanRig PC Servis — Interactive Logic, Bilingual CZ/RU & 60 FPS Effects
+   CleanRig PC Servis — Interactive Logic, Trilingual CZ/UA/RU & 60 FPS Effects
    ========================================================================== */
 
 // Вставьте сюда прямую ссылку на форму отзыва из Google Business Profile (например: 'https://g.page/r/ВАШ_КОД/review')
@@ -154,7 +154,7 @@ var translations = {
 
     sec_cnt_tag: 'Kontakt a lokalita',
     sec_cnt_title: 'Ozvěte se, domluvíme termín',
-    sec_cnt_desc: 'Komunikuji česky, rusky i ukrajinsky. Nejrychleji reaguji na WhatsAppu nebo Telegramu.',
+    sec_cnt_desc: 'Komunikuji česky, ukrajinsky i rusky. Nejrychleji reaguji na WhatsAppu nebo Telegramu.',
 
     cnt_phone_label: 'Telefon / WhatsApp / Telegram',
     cnt_loc_label: 'Obsluhovaná oblast',
@@ -187,6 +187,150 @@ var translations = {
 
     toast_copied: 'Zpráva zkopírována (+420 776 387 743)',
     toast_review: 'Recenze přidána a text zkopírován pro Google Mapy!'
+  },
+  uk: {
+    banner_title: 'Новорічна акція:',
+    banner_text: 'Знижки до 35% на збірку ПК під ялинку, чищення ноутбуків та заміну термопасти!',
+    banner_link: 'Дивитися ціни →',
+
+    nav_services: 'Прайс-лист',
+    nav_standards: 'Стандарти роботи',
+    nav_process: 'Етапи',
+    nav_reviews: 'Відгуки',
+    nav_contact: 'Контакти',
+    nav_cta: 'Написати',
+
+    hero_badge: 'Ostrava • Термін зазвичай 1–2 дні',
+    hero_festive_badge: 'Новорічні знижки вже діють',
+    hero_title: 'Збірка ПК під ялинку, чищення ноутбуків та ремонт електроніки',
+    hero_subtitle: 'Акуратний кабель-менеджмент, глибоке чищення охолодження та діагностика мультиметром в Остраві. У процесі роботи надсилаю фотозвіт «до і після», а комплектуючі ви замовляєте напряму на своє ім’я з повною гарантією.',
+    hero_btn_wa: 'Написати у WhatsApp / Telegram',
+    hero_btn_price: 'Новорічний прайс-лист',
+
+    fact_1_title: 'Фотозвіт «до/після»',
+    fact_1_desc: 'Фото стану всередині + стрес-тести',
+    fact_2_title: 'Термін 1–2 дні',
+    fact_2_desc: 'Без тижневого очікування в черзі',
+    fact_3_title: 'Діагностика 0 Kč',
+    fact_3_desc: 'Безкоштовно при подальшому ремонті',
+
+    tel_temp_lbl: 'Зниження температур після чищення',
+    tel_temp_sub: 'Arctic MX-6 / PTM7950 + чищення радіатора',
+    tel_test_lbl: 'Стрес-тест стабільності',
+    tel_test_sub: 'OCCT CPU + GPU + перевірка XMP/EXPO',
+    tel_m1_k: 'Графік роботи',
+    tel_m2_k: 'Мови',
+
+    sec_services_tag: 'Новорічний прайс і послуги',
+    sec_services_title: 'Святкові знижки без прихованих доплат',
+    sec_services_note: 'Точну вартість підтверджую заздалегідь після уточнення моделі пристрою або обсягу робіт.',
+
+    srv_1_old_price: '1 200 Kč',
+    srv_1_price: 'від 800 Kč',
+    srv_1_title: 'Збірка ПК під ялинку «під ключ»',
+    srv_1_desc: 'Повна збірка з ваших комплектуючих, акуратний кабель-менеджмент, оновлення BIOS, налаштування XMP/EXPO, встановлення ОС та стрес-тести стабільності.',
+    srv_1_meta: 'Корпуси ATX / mATX / ITX',
+
+    srv_2_old_price: '600 Kč',
+    srv_2_price: 'від 450 Kč',
+    srv_2_title: 'Чищення ПК / ноутбука та термопаста',
+    srv_2_desc: 'Повне видалення пилу з радіаторів і вентиляторів ПК (від 450 Kč) або ноутбука (від 550 Kč), очищення чипів ізопропанолом та нанесення свіжої пасти.',
+    srv_2_meta: 'Arctic MX-6 / Honeywell PTM7950',
+
+    srv_3_old_price: '500 Kč',
+    srv_3_price: 'від 350 Kč',
+    srv_3_title: 'Встановлення та чищення системи',
+    srv_3_desc: 'Чисте встановлення Windows 10/11 і драйверів, видалення вірусів та програмного сміття, прискорення роботи системи, налаштування кривих вентиляторів і перенесення даних.',
+    srv_3_meta: 'Windows 10 / 11 + оптимізація',
+
+    srv_4_old_price: '300 Kč',
+    srv_4_price: '150 Kč / 0 Kč',
+    srv_4_title: 'Діагностика несправності',
+    srv_4_desc: 'Точне визначення несправного вузла за допомогою тестового стенда та стрес-тестів. Якщо погоджуєтесь на ремонт — діагностика безкоштовна (150 Kč лише при відмові).',
+    srv_4_meta: 'При ремонті БЕЗКОШТОВНО',
+
+    srv_5_old_price: 'від 400 Kč',
+    srv_5_price: 'від 250 Kč',
+    srv_5_title: 'Ремонт дрібної техніки та електроніки',
+    srv_5_desc: 'Діагностика мультиметром і ремонт дрібної домашньої та особистої техніки — роз’єми живлення, зарядні пристрої, кабелі, навушники, колонки, геймпади та інша електроніка.',
+    srv_5_meta: 'Роз’єми, зарядки, навушники, техніка',
+
+    srv_select_btn: 'Обрати →',
+
+    sec_std_tag: 'Стандарти CleanRig',
+    sec_std_title: 'Чому техніку довіряють мені',
+
+    std_1_title: 'Фото- та відеозвіт на кожному етапі',
+    std_1_desc: 'Ви завжди бачите, за що платите. У процесі надсилаю фото забитого радіатора, старої висохлої пасти, акуратної збірки та графіки температур у стрес-тесті OCCT.',
+
+    std_2_title: 'Купівля деталей на ваше ім’я',
+    std_2_desc: 'Не перепродаю залізо з націнкою. Ви замовляєте комплектуючі самі в перевіреному магазині (Alza, Datart) — повна 2-річна гарантія та чек залишаються у вас.',
+
+    std_3_title: 'Інженерний підхід та акуратність',
+    std_3_desc: 'Використовую лише перевірені термоінтерфейси (Arctic MX-6, Honeywell PTM7950), антистатичний захист, мультиметр і налаштовую тиху роботу охолодження.',
+
+    sec_proc_tag: 'Порядок роботи',
+    sec_proc_title: 'Як проходить сервіс у 4 кроки',
+
+    step_1_title: 'Консультація в месенджері',
+    step_1_desc: 'Описуєте задачу або надсилаєте модель пристрою. Одразу називаю орієнтир за ціною, термінами та домовляємося про зустріч в Остраві.',
+
+    step_2_title: 'Прийом і фіксація стану',
+    step_2_desc: 'Під час прийому перевіряємо зовнішній вигляд пристрою, фіксуємо комплектацію та підтверджуємо максимальну вартість робіт.',
+
+    step_3_title: 'Робота з фотозвітом',
+    step_3_desc: 'Виконую збірку, чищення або ремонт. Під час роботи надсилаю фотографії стану всередині та свіжої термопасти.',
+
+    step_4_title: 'Стрес-тест і видача',
+    step_4_desc: 'Перевіряю температури та стабільність під навантаженням, показую результати тестів і передаю готовий ПК або ноутбук.',
+
+    sec_rev_tag: 'Досвід клієнтів',
+    sec_rev_title: 'Відгуки та оцінки',
+    rev_form_title: 'Залишити відгук',
+    rev_form_desc: 'Відгук одразу з’явиться на сайті, а його текст скопіюється в буфер, щоб ви могли в один клік вставити його в Google Карти.',
+    rev_lbl_name: 'Ваше ім’я:',
+    rev_lbl_rating: 'Оцінка:',
+    rev_lbl_service: 'Послуга:',
+    rev_lbl_text: 'Текст відгуку:',
+    rev_name_ph: 'Наприклад: Іван К.',
+    rev_text_ph: 'Опишіть ваші враження від роботи...',
+    rev_btn_submit: 'Опублікувати та відкрити Google Карти',
+
+    sec_cnt_tag: 'Контакти та локація',
+    sec_cnt_title: 'Напишіть, домовимося про час',
+    sec_cnt_desc: 'Спілкуюся українською, чеською та російською. Найшвидше відповідаю у WhatsApp або Telegram.',
+
+    cnt_phone_label: 'Телефон / WhatsApp / Telegram',
+    cnt_loc_label: 'Район роботи',
+    cnt_loc_value: 'Острава та околиці',
+    cnt_loc_note: 'Прийом і видача техніки за попередньою домовленістю',
+    cnt_hours_label: 'Графік роботи',
+    cnt_hours_value: 'Пн – Нд (щодня): 07:00 – 18:00',
+
+    calc_title: 'Швидкий конструктор заявки',
+    calc_badge: '🎄 Новорічні ціни',
+    calc_subtitle: 'Позначте потрібні послуги зі знижкою, за бажанням вкажіть модель і надішліть готове повідомлення в один клік.',
+    calc_step_1: '1. Оберіть послуги:',
+    calc_step_2: '2. Модель пристрою або короткий опис (необов’язково):',
+    calc_placeholder: 'Наприклад: Lenovo Legion 5, гріється та шумить в іграх...',
+    calc_est_label: 'Новорічна вартість:',
+    calc_preview_label: 'Текст повідомлення для відправки:',
+    calc_btn_wa: 'Надіслати у WhatsApp',
+    calc_btn_tg: 'Скопіювати для Telegram',
+
+    chip_build: 'Збірка ПК',
+    chip_build_p: 'від 800 Kč',
+    chip_clean: 'Чищення + термопаста',
+    chip_clean_p: 'від 450 Kč',
+    chip_system: 'Встановлення / чищення системи',
+    chip_system_p: 'від 350 Kč',
+    chip_diag: 'Діагностика',
+    chip_diag_p: '150 Kč / 0 Kč',
+    chip_electronics: 'Дрібна електроніка',
+    chip_electronics_p: 'від 250 Kč',
+
+    toast_copied: 'Текст скопійовано (+420 776 387 743)',
+    toast_review: 'Відгук додано на сайт і скопійовано для Google Карт!'
   },
   ru: {
     banner_title: 'Новогодняя акция:',
@@ -298,7 +442,7 @@ var translations = {
 
     sec_cnt_tag: 'Контакты и локация',
     sec_cnt_title: 'Напишите, договоримся о времени',
-    sec_cnt_desc: 'Общаюсь на русском, украинском и чешском. Быстрее всего отвечаю в WhatsApp или Telegram.',
+    sec_cnt_desc: 'Общаюсь на украинском, русском и чешском. Быстрее всего отвечаю в WhatsApp или Telegram.',
 
     cnt_phone_label: 'Телефон / WhatsApp / Telegram',
     cnt_loc_label: 'Район работы',
@@ -341,6 +485,13 @@ var serviceMessageLabels = {
     system: 'Instalace / vyčištění systému',
     diag: 'Diagnostika závady',
     electronics: 'Oprava drobné elektroniky a techniky'
+  },
+  uk: {
+    build: 'Збірка ПК «під ключ» (новорічна ціна)',
+    clean: 'Чищення + заміна термопасти (новорічна ціна)',
+    system: 'Встановлення / чищення системи',
+    diag: 'Діагностика несправності',
+    electronics: 'Ремонт дрібної техніки та електроніки'
   },
   ru: {
     build: 'Сборка ПК «под ключ» (новогодняя цена)',
@@ -571,19 +722,17 @@ function startSnowLoop() {
   snowAnimId = requestAnimationFrame(step);
 }
 
-/* ==================== 5. LANGUAGE SWITCHER (CZ / RU) ==================== */
+/* ==================== 5. LANGUAGE SWITCHER (CZ / UA / RU) ==================== */
 function setLanguage(lang) {
+  if (!translations[lang]) lang = 'cs';
   currentLang = lang;
   document.documentElement.lang = lang;
+  try { localStorage.setItem('cleanrig-lang', lang); } catch (e) {}
 
-  var btnCs = document.getElementById('btn-lang-cs');
-  var btnRu = document.getElementById('btn-lang-ru');
-  if (lang === 'cs') {
-    btnCs.classList.add('active');
-    btnRu.classList.remove('active');
-  } else {
-    btnRu.classList.add('active');
-    btnCs.classList.remove('active');
+  var langs = ['cs', 'uk', 'ru'];
+  for (var b = 0; b < langs.length; b++) {
+    var btn = document.getElementById('btn-lang-' + langs[b]);
+    if (btn) btn.classList.toggle('active', langs[b] === lang);
   }
 
   var dict = translations[lang];
@@ -782,10 +931,22 @@ function updateMessagePreview() {
 
   if (selectedKeys.length === 0) {
     oldTotalEl.textContent = '';
-    totalEl.textContent = currentLang === 'cs' ? 'dle domluvy' : 'по договорённости';
+    if (currentLang === 'cs') {
+      totalEl.textContent = 'dle domluvy';
+    } else if (currentLang === 'uk') {
+      totalEl.textContent = 'за домовленістю';
+    } else {
+      totalEl.textContent = 'по договорённости';
+    }
   } else {
     oldTotalEl.textContent = oldTotal > total ? formattedOldTotal + ' Kč' : '';
-    totalEl.textContent = currentLang === 'cs' ? 'od ' + formattedTotal + ' Kč' : 'от ' + formattedTotal + ' Kč';
+    if (currentLang === 'cs') {
+      totalEl.textContent = 'od ' + formattedTotal + ' Kč';
+    } else if (currentLang === 'uk') {
+      totalEl.textContent = 'від ' + formattedTotal + ' Kč';
+    } else {
+      totalEl.textContent = 'от ' + formattedTotal + ' Kč';
+    }
   }
 
   var deviceModel = document.getElementById('device-model').value.trim();
@@ -797,6 +958,10 @@ function updateMessagePreview() {
     messageText = 'Dobrý den, mám zájem o servis v rámci vánoční akce CleanRig PC Servis (Ostrava).';
     if (serviceNames.length > 0) messageText += ' Služby: ' + serviceNames.join(', ') + '.';
     if (deviceModel) messageText += ' Zařízení / popis: ' + deviceModel + '.';
+  } else if (currentLang === 'uk') {
+    messageText = 'Добрий день! Хочу звернутися за новорічною акцією до CleanRig PC Servis (Острава).';
+    if (serviceNames.length > 0) messageText += ' Послуги: ' + serviceNames.join(', ') + '.';
+    if (deviceModel) messageText += ' Пристрій / опис: ' + deviceModel + '.';
   } else {
     messageText = 'Здравствуйте! Хочу обратиться по новогодней акции в CleanRig PC Servis (Острава).';
     if (serviceNames.length > 0) messageText += ' Услуги: ' + serviceNames.join(', ') + '.';
@@ -849,7 +1014,14 @@ document.addEventListener('DOMContentLoaded', function() {
 
   var activeTheme = document.documentElement.getAttribute('data-theme') || 'dark';
   updateThemeIcons(activeTheme);
-  setLanguage('cs');
+
+  var savedLang = 'cs';
+  try {
+    var l = localStorage.getItem('cleanrig-lang');
+    if (l && translations[l]) savedLang = l;
+  } catch (e) {}
+  setLanguage(savedLang);
+
   initScrollEffects();
   initSnowfall();
 });
