@@ -83,14 +83,14 @@
 
       <div class="nav-controls">
         <!-- Toggle Snow -->
-        <button type="button" id="btn-snow" class="icon-btn is-active" onclick="toggleSnow()" title="Sníh / Снег" aria-label="Přepnout sněžení">
+        <button type="button" id="btn-snow" class="icon-btn is-active" onclick="toggleSnow()" title="Sníh / Сніг / Снег" aria-label="Přepnout sněžení">
           <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 2v20M2 12h20m-2.93-7.07L4.93 19.07m0-14.14l14.14 14.14" />
           </svg>
         </button>
 
         <!-- Toggle Theme -->
-        <button type="button" id="btn-theme" class="icon-btn" onclick="toggleTheme()" title="Přepnout motiv / Сменить тему" aria-label="Přepnout světlý nebo tmavý motiv">
+        <button type="button" id="btn-theme" class="icon-btn" onclick="toggleTheme()" title="Přepnout motiv / Змінити тему / Сменить тему" aria-label="Přepnout světlý nebo tmavý motiv">
           <svg id="icon-sun" width="16" height="16" fill="none" stroke="#FBBF24" stroke-width="2" viewBox="0 0 24 24">
             <circle cx="12" cy="12" r="4" />
             <path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41" />
@@ -100,9 +100,10 @@
           </svg>
         </button>
 
-        <!-- Switch Language -->
+        <!-- Switch Language (CZ / UA / RU) -->
         <div class="lang-switch" role="group" aria-label="Výběr jazyka">
           <button type="button" id="btn-lang-cs" class="lang-btn mono active" onclick="setLanguage('cs')">CZ</button>
+          <button type="button" id="btn-lang-uk" class="lang-btn mono" onclick="setLanguage('uk')">UA</button>
           <button type="button" id="btn-lang-ru" class="lang-btn mono" onclick="setLanguage('ru')">RU</button>
         </div>
 
@@ -237,7 +238,7 @@
               </div>
               <div class="metric-box">
                 <span class="metric-k mono" data-i18n="tel_m2_k">Jazyky</span>
-                <span class="metric-v mono">CZ / RU / UA</span>
+                <span class="metric-v mono">CZ / UA / RU</span>
               </div>
             </div>
           </div>
@@ -579,7 +580,7 @@
               <span class="section-tag mono" data-i18n="sec_cnt_tag">Kontakt a lokalita</span>
               <h2 class="section-title" data-i18n="sec_cnt_title">Ozvěte se, domluvíme termín</h2>
               <p class="contact-desc" data-i18n="sec_cnt_desc">
-                Komunikuji česky, rusky i ukrajinsky. Nejrychleji reaguji na WhatsAppu nebo Telegramu.
+                Komunikuji česky, ukrajinsky i rusky. Nejrychleji reaguji na WhatsAppu nebo Telegramu.
               </p>
             </div>
 
