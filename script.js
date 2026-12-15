@@ -1,14 +1,21 @@
 'use strict';
 
 /* ==========================================================================
-   CleanRig PC Servis — Interactive Logic, Trilingual CZ/UA/RU & 60 FPS Effects
+   CleanRig PC Servis — Interactive Logic, Trilingual CZ/UA/RU & Google Sync
    ========================================================================== */
 
-// Вставьте сюда прямую ссылку на форму отзыва из Google Business Profile (например: 'https://g.page/r/ВАШ_КОД/review')
-var GOOGLE_MAPS_REVIEW_URL = 'https://www.google.com/maps/search/?api=1&query=CleanRig+PC+Servis+Ostrava';
+// Прямая ссылка на форму отзыва в Google Business Profile:
+var GOOGLE_MAPS_REVIEW_URL = 'https://g.page/r/CY7PiD9KY2zvEBI/review';
+
+// Настройки Google Places API (New) + кэширование в localStorage на 24 часа:
+var GOOGLE_PLACES_CONFIG = {
+  apiKey: 'AIzaSyDMfx1SPmzeO0VHlUhr5K7SlGv9u3y3UNk',
+  placeId: 'ChIJi19sRADjE0cRUkDwzh5SmpI',
+  cacheKey: 'cleanrig-google-places-cache-v1',
+  cacheTtlMs: 24 * 60 * 60 * 1000
+};
 
 var currentLang = 'cs';
-var selectedRating = 5;
 var snowEnabled = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 var oldServicePrices = {
@@ -18,30 +25,6 @@ var oldServicePrices = {
   diag: 300,
   electronics: 400
 };
-
-var defaultReviews = [
-  {
-    author: 'Marek D.',
-    rating: 5,
-    service: 'clean',
-    date: '12/2026',
-    text: 'Rychlé vyčištění herního notebooku a výměna pasty. Teploty v zátěži klesly o skoro 20 °C, navíc jsem dostal fotky před a po. Doporučuji.'
-  },
-  {
-    author: 'Алексей В.',
-    rating: 5,
-    service: 'build',
-    date: '12/2026',
-    text: 'Собирали новый ПК с нуля. Всё аккуратно уложено, BIOS обновлён, XMP включён, прогнали стресс-тесты. Сделано за один день.'
-  },
-  {
-    author: 'Petra N.',
-    rating: 5,
-    service: 'system',
-    date: '11/2026',
-    text: 'Čistá instalace Windows a vyčištění staršího notebooku. Zase běží potichu a svižně. Skvělá domluva v Ostravě.'
-  }
-];
 
 var translations = {
   cs: {
@@ -140,17 +123,13 @@ var translations = {
     step_4_title: 'Stress test a předání',
     step_4_desc: 'Ověřím teploty a stabilitu v zátěži, ukážu výsledky testů a předám hotový PC nebo notebook.',
 
-    sec_rev_tag: 'Zkušenosti klientů',
-    sec_rev_title: 'Recenze a hodnocení',
-    rev_form_title: 'Napsat recenzi',
-    rev_form_desc: 'Recenze se ihned zobrazí na webu a zároveň se zkopíruje pro snadné vložení na náš profil v Google Mapách.',
-    rev_lbl_name: 'Vaše jméno:',
-    rev_lbl_rating: 'Hodnocení:',
-    rev_lbl_service: 'Služba:',
-    rev_lbl_text: 'Text recenze:',
-    rev_name_ph: 'Např. Jan K.',
-    rev_text_ph: 'Popište svou zkušenost se servisem...',
-    rev_btn_submit: 'Zveřejnit & otevřít Google Mapy',
+    sec_rev_tag: 'Google Business Profile',
+    sec_rev_title: 'Recenze z Google Map',
+    rev_btn_profile: 'Profil na Google Mapách →',
+    rev_opening_badge: 'Nově otevřená pobočka • Ostrava',
+    rev_opening_title: 'Žádné vymyšlené recenze — jen skuteční klienti na Googlu',
+    rev_opening_desc: 'Servisní bod CleanRig PC Servis je na Google Mapách nově otevřený, proto zde neuvádím žádné fiktivní hodnocení. Pokud jste už využili mé služby, budu moc rád za první poctivou recenzi přímo na Googlu.',
+    rev_btn_write_google: '★ Napsat recenzi na Googlu',
 
     sec_cnt_tag: 'Kontakt a lokalita',
     sec_cnt_title: 'Ozvěte se, domluvíme termín',
@@ -185,8 +164,7 @@ var translations = {
     chip_electronics: 'Drobná elektronika',
     chip_electronics_p: 'od 250 Kč',
 
-    toast_copied: 'Zpráva zkopírována (+420 776 387 743)',
-    toast_review: 'Recenze přidána a text zkopírován pro Google Mapy!'
+    toast_copied: 'Zpráva zkopírována (+420 776 387 743)'
   },
   uk: {
     banner_title: 'Новорічна акція:',
@@ -284,17 +262,13 @@ var translations = {
     step_4_title: 'Стрес-тест і видача',
     step_4_desc: 'Перевіряю температури та стабільність під навантаженням, показую результати тестів і передаю готовий ПК або ноутбук.',
 
-    sec_rev_tag: 'Досвід клієнтів',
-    sec_rev_title: 'Відгуки та оцінки',
-    rev_form_title: 'Залишити відгук',
-    rev_form_desc: 'Відгук одразу з’явиться на сайті, а його текст скопіюється в буфер, щоб ви могли в один клік вставити його в Google Карти.',
-    rev_lbl_name: 'Ваше ім’я:',
-    rev_lbl_rating: 'Оцінка:',
-    rev_lbl_service: 'Послуга:',
-    rev_lbl_text: 'Текст відгуку:',
-    rev_name_ph: 'Наприклад: Іван К.',
-    rev_text_ph: 'Опишіть ваші враження від роботи...',
-    rev_btn_submit: 'Опублікувати та відкрити Google Карти',
+    sec_rev_tag: 'Google Business Profile',
+    sec_rev_title: 'Відгуки з Google Карт',
+    rev_btn_profile: 'Профіль у Google Картах →',
+    rev_opening_badge: 'Щойно відкрита точка • Острава',
+    rev_opening_title: 'Жодних вигаданих відгуків — лише реальні клієнти в Google',
+    rev_opening_desc: 'Сервісна точка CleanRig PC Servis нещодавно відкрилася на Google Картах, тому тут немає накручених оцінок. Якщо ви вже зверталися по допомогу, буду вдячний за перший чесний відгук у Google.',
+    rev_btn_write_google: '★ Залишити відгук у Google',
 
     sec_cnt_tag: 'Контакти та локація',
     sec_cnt_title: 'Напишіть, домовимося про час',
@@ -329,8 +303,7 @@ var translations = {
     chip_electronics: 'Дрібна електроніка',
     chip_electronics_p: 'від 250 Kč',
 
-    toast_copied: 'Текст скопійовано (+420 776 387 743)',
-    toast_review: 'Відгук додано на сайт і скопійовано для Google Карт!'
+    toast_copied: 'Текст скопійовано (+420 776 387 743)'
   },
   ru: {
     banner_title: 'Новогодняя акция:',
@@ -428,17 +401,13 @@ var translations = {
     step_4_title: 'Стресс-тест и выдача',
     step_4_desc: 'Проверяю температуры и стабильность под нагрузкой, показываю результаты тестов и передаю готовый ПК или ноутбук.',
 
-    sec_rev_tag: 'Опыт клиентов',
-    sec_rev_title: 'Отзывы и оценки',
-    rev_form_title: 'Оставить отзыв',
-    rev_form_desc: 'Отзыв сразу появится на сайте, а его текст скопируется в буфер, чтобы вы могли в один клик вставить его в Google Карты.',
-    rev_lbl_name: 'Ваше имя:',
-    rev_lbl_rating: 'Оценка:',
-    rev_lbl_service: 'Услуга:',
-    rev_lbl_text: 'Текст отзыва:',
-    rev_name_ph: 'Например: Иван К.',
-    rev_text_ph: 'Опишите ваши впечатления от работы...',
-    rev_btn_submit: 'Опубликовать и открыть Google Карты',
+    sec_rev_tag: 'Google Business Profile',
+    sec_rev_title: 'Отзывы с Google Карт',
+    rev_btn_profile: 'Профиль в Google Картах →',
+    rev_opening_badge: 'Недавно открытая точка • Острава',
+    rev_opening_title: 'Никаких выдуманных отзывов — только реальные клиенты в Google',
+    rev_opening_desc: 'Сервисная точка CleanRig PC Servis недавно открылась на Google Картах, поэтому здесь нет накрученных оценок. Если вы уже обращались за помощью, буду рад первому честному отзыву в Google.',
+    rev_btn_write_google: '★ Оставить отзыв в Google',
 
     sec_cnt_tag: 'Контакты и локация',
     sec_cnt_title: 'Напишите, договоримся о времени',
@@ -473,8 +442,7 @@ var translations = {
     chip_electronics: 'Мелкая электроника',
     chip_electronics_p: 'от 250 Kč',
 
-    toast_copied: 'Текст скопирован (+420 776 387 743)',
-    toast_review: 'Отзыв добавлен на сайт и скопирован для Google Карт!'
+    toast_copied: 'Текст скопирован (+420 776 387 743)'
   }
 };
 
@@ -579,7 +547,6 @@ function initScrollEffects() {
     }
   }
 
-  // Active nav link + Scroll-to-top button
   var scrollTopBtn = document.getElementById('scroll-top-btn');
   var sections = ['services', 'standards', 'process', 'reviews', 'contact'];
   var ticking = false;
@@ -686,7 +653,6 @@ function initSnowfall() {
 
 function resizeSnow() {
   if (!snowCanvas) return;
-  // Cap DPR at 1.5 so high-density mobile screens stay locked at 60 FPS
   var dpr = Math.min(window.devicePixelRatio || 1, 1.5);
   snowW = window.innerWidth;
   snowH = window.innerHeight;
@@ -747,28 +713,10 @@ function setLanguage(lang) {
   var modelInput = document.getElementById('device-model');
   if (modelInput && dict.calc_placeholder) modelInput.placeholder = dict.calc_placeholder;
 
-  var revAuthor = document.getElementById('rev-author');
-  if (revAuthor && dict.rev_name_ph) revAuthor.placeholder = dict.rev_name_ph;
-
-  var revText = document.getElementById('rev-text');
-  if (revText && dict.rev_text_ph) revText.placeholder = dict.rev_text_ph;
-
-  renderReviews(false);
   updateMessagePreview();
 }
 
-/* ==================== 6. REVIEWS & GOOGLE MAPS SYNC ==================== */
-function getStoredReviews() {
-  try {
-    var raw = localStorage.getItem('cleanrig-reviews-v1');
-    if (raw) {
-      var parsed = JSON.parse(raw);
-      if (Array.isArray(parsed)) return parsed.concat(defaultReviews);
-    }
-  } catch (e) {}
-  return defaultReviews.slice();
-}
-
+/* ==================== 6. LIVE GOOGLE PLACES API LOADER (WITH 24H CACHE) ==================== */
 function escapeHtml(str) {
   return String(str)
     .replace(/&/g, '&amp;')
@@ -777,107 +725,157 @@ function escapeHtml(str) {
     .replace(/"/g, '&quot;');
 }
 
-function renderReviews(highlightFirst) {
-  var listEl = document.getElementById('reviews-list');
-  if (!listEl) return;
-  var reviews = getStoredReviews();
-  var dict = translations[currentLang];
-  var serviceMap = {
-    build: dict.chip_build,
-    clean: dict.chip_clean,
-    system: dict.chip_system,
-    electronics: dict.chip_electronics,
-    diag: dict.chip_diag
-  };
-
-  var sum = 0;
-  var html = '';
-  for (var i = 0; i < reviews.length; i++) {
-    var r = reviews[i];
-    var initials = escapeHtml((r.author || 'K').trim().slice(0, 2).toUpperCase());
-    var starsCount = Math.min(5, Math.max(1, parseInt(r.rating, 10) || 5));
-    sum += starsCount;
-    var starsStr = '★★★★★'.slice(0, starsCount) + '☆☆☆☆☆'.slice(0, 5 - starsCount);
-    var srvLabel = serviceMap[r.service] || dict.chip_clean;
-    var extraClass = (highlightFirst && i === 0) ? ' highlight-new' : '';
-
-    html += '<article class="review-card' + extraClass + '">' +
-      '<div class="review-header">' +
-        '<div class="review-author-wrap">' +
-          '<div class="review-avatar mono">' + initials + '</div>' +
-          '<div>' +
-            '<div class="review-name">' + escapeHtml(r.author) + '</div>' +
-            '<div class="review-meta mono">' + escapeHtml(srvLabel) + ' • ' + escapeHtml(r.date || '') + '</div>' +
-          '</div>' +
-        '</div>' +
-        '<div class="review-stars" aria-label="' + starsCount + ' / 5">' + starsStr + '</div>' +
-      '</div>' +
-      '<p class="review-text">' + escapeHtml(r.text) + '</p>' +
-    '</article>';
-  }
-  listEl.innerHTML = html;
-
-  var avgEl = document.getElementById('avg-rating-value');
-  if (avgEl && reviews.length > 0) {
-    avgEl.textContent = (sum / reviews.length).toFixed(1);
-  }
-}
-
-function paintStars(val) {
-  var btns = document.querySelectorAll('#star-picker .star-btn');
-  for (var i = 0; i < btns.length; i++) {
-    var s = parseInt(btns[i].getAttribute('data-star'), 10);
-    btns[i].classList.toggle('active', s <= val);
-  }
-}
-
-function hoverRating(val) {
-  paintStars(val);
-}
-
-function resetStarHover() {
-  paintStars(selectedRating);
-}
-
-function setRating(val) {
-  selectedRating = val;
-  paintStars(val);
-}
-
-function submitReview(e) {
-  e.preventDefault();
-  var author = document.getElementById('rev-author').value.trim();
-  var service = document.getElementById('rev-service').value;
-  var text = document.getElementById('rev-text').value.trim();
-  if (!author || !text) return;
-
-  var now = new Date();
-  var dateStr = String(now.getMonth() + 1).padStart(2, '0') + '/' + now.getFullYear();
-  var newReview = {
-    author: author,
-    rating: selectedRating,
-    service: service,
-    date: dateStr,
-    text: text
-  };
-
+function readGooglePlacesCache() {
   try {
-    var existing = [];
-    var raw = localStorage.getItem('cleanrig-reviews-v1');
-    if (raw) {
-      var parsed = JSON.parse(raw);
-      if (Array.isArray(parsed)) existing = parsed;
+    var raw = localStorage.getItem(GOOGLE_PLACES_CONFIG.cacheKey);
+    if (!raw) return null;
+    var parsed = JSON.parse(raw);
+    if (!parsed || parsed.placeId !== GOOGLE_PLACES_CONFIG.placeId) return null;
+    return parsed;
+  } catch (e) {
+    return null;
+  }
+}
+
+function writeGooglePlacesCache(payload) {
+  try {
+    localStorage.setItem(GOOGLE_PLACES_CONFIG.cacheKey, JSON.stringify(payload));
+  } catch (e) {}
+}
+
+function renderGooglePlaceData(data) {
+  if (!data) return;
+
+  if (data.googleMapsURI) {
+    var profileBtn = document.getElementById('google-maps-profile-link');
+    if (profileBtn) profileBtn.href = data.googleMapsURI;
+  }
+
+  if (typeof data.rating === 'number' && data.userRatingCount > 0) {
+    var pillEl = document.getElementById('google-rating-pill');
+    var valEl = document.getElementById('avg-rating-value');
+    var cntEl = document.getElementById('avg-rating-count');
+    if (valEl) valEl.textContent = data.rating.toFixed(1);
+    if (cntEl) cntEl.textContent = '(' + data.userRatingCount + ')';
+    if (pillEl) pillEl.classList.remove('hidden');
+  }
+
+  if (Array.isArray(data.reviews) && data.reviews.length > 0) {
+    var openingCard = document.getElementById('google-opening-state');
+    var liveGrid = document.getElementById('google-reviews-live-list');
+    if (openingCard) openingCard.classList.add('hidden');
+
+    var headActions = document.querySelector('.reviews-head-actions');
+    if (headActions && !document.getElementById('google-header-write-btn')) {
+      var writeBtn = document.createElement('a');
+      writeBtn.id = 'google-header-write-btn';
+      writeBtn.href = GOOGLE_MAPS_REVIEW_URL;
+      writeBtn.target = '_blank';
+      writeBtn.rel = 'noopener noreferrer';
+      writeBtn.className = 'btn-primary btn-sm';
+      var spanEl = document.createElement('span');
+      spanEl.setAttribute('data-i18n', 'rev_btn_write_google');
+      spanEl.textContent = (translations[currentLang] && translations[currentLang].rev_btn_write_google) || '★ Napsat recenzi na Googlu';
+      writeBtn.appendChild(spanEl);
+      headActions.appendChild(writeBtn);
     }
-    existing.unshift(newReview);
-    localStorage.setItem('cleanrig-reviews-v1', JSON.stringify(existing));
-  } catch (err) {}
 
-  renderReviews(true);
-  copyTextToClipboard(text);
-  showToast(translations[currentLang].toast_review);
+    var html = '';
+    for (var i = 0; i < data.reviews.length; i++) {
+      var rev = data.reviews[i];
+      var authorName = rev.authorName || 'Google User';
+      var photoUri = rev.photoURI || '';
+      var initials = escapeHtml(authorName.trim().slice(0, 2).toUpperCase());
+      var starsCount = Math.min(5, Math.max(1, Math.round(rev.rating || 5)));
+      var starsStr = '★★★★★'.slice(0, starsCount) + '☆☆☆☆☆'.slice(0, 5 - starsCount);
+      var relTime = rev.relativeTime || 'Google';
+      var bodyText = rev.text || '';
 
-  document.getElementById('rev-text').value = '';
-  window.open(GOOGLE_MAPS_REVIEW_URL, '_blank', 'noopener,noreferrer');
+      var avatarHtml = photoUri
+        ? '<img src="' + escapeHtml(photoUri) + '" alt="' + escapeHtml(authorName) + '" loading="lazy" />'
+        : initials;
+
+      html += '<article class="review-card">' +
+        '<div>' +
+          '<div class="review-header">' +
+            '<div class="review-author-wrap">' +
+              '<div class="review-avatar mono">' + avatarHtml + '</div>' +
+              '<div>' +
+                '<div class="review-name">' + escapeHtml(authorName) + '</div>' +
+                '<div class="review-meta mono">Google • ' + escapeHtml(relTime) + '</div>' +
+              '</div>' +
+            '</div>' +
+            '<div class="review-stars" aria-label="' + starsCount + ' / 5">' + starsStr + '</div>' +
+          '</div>' +
+          (bodyText ? '<p class="review-text" style="margin-top: 10px;">' + escapeHtml(bodyText) + '</p>' : '') +
+        '</div>' +
+      '</article>';
+    }
+
+    if (liveGrid) {
+      liveGrid.innerHTML = html;
+      liveGrid.classList.remove('hidden');
+    }
+  }
+}
+
+function initGooglePlacesReviews() {
+  if (!GOOGLE_PLACES_CONFIG.apiKey || !GOOGLE_PLACES_CONFIG.placeId) {
+    return;
+  }
+
+  var cached = readGooglePlacesCache();
+  if (cached && (Date.now() - cached.timestamp) < GOOGLE_PLACES_CONFIG.cacheTtlMs) {
+    renderGooglePlaceData(cached);
+    return;
+  }
+
+  window.__onGoogleMapsReady = async function() {
+    try {
+      var placesLib = await google.maps.importLibrary('places');
+      var place = new placesLib.Place({ id: GOOGLE_PLACES_CONFIG.placeId });
+      await place.fetchFields({
+        fields: ['rating', 'userRatingCount', 'reviews', 'googleMapsURI']
+      });
+
+      var serializedReviews = [];
+      if (Array.isArray(place.reviews)) {
+        for (var i = 0; i < place.reviews.length; i++) {
+          var r = place.reviews[i];
+          serializedReviews.push({
+            authorName: (r.authorAttribution && r.authorAttribution.displayName) || 'Google User',
+            photoURI: (r.authorAttribution && r.authorAttribution.photoURI) || '',
+            rating: typeof r.rating === 'number' ? r.rating : 5,
+            relativeTime: r.relativePublishTimeDescription || 'Google',
+            text: r.text || ''
+          });
+        }
+      }
+
+      var payload = {
+        placeId: GOOGLE_PLACES_CONFIG.placeId,
+        timestamp: Date.now(),
+        rating: typeof place.rating === 'number' ? place.rating : null,
+        userRatingCount: typeof place.userRatingCount === 'number' ? place.userRatingCount : 0,
+        googleMapsURI: place.googleMapsURI || '',
+        reviews: serializedReviews
+      };
+
+      writeGooglePlacesCache(payload);
+      renderGooglePlaceData(payload);
+    } catch (err) {
+      if (cached) {
+        renderGooglePlaceData(cached);
+      }
+    }
+  };
+
+  var script = document.createElement('script');
+  script.src = 'https://maps.googleapis.com/maps/api/js?key=' +
+    encodeURIComponent(GOOGLE_PLACES_CONFIG.apiKey) +
+    '&loading=async&callback=__onGoogleMapsReady';
+  script.async = true;
+  document.head.appendChild(script);
 }
 
 /* ==================== 7. CALCULATOR & MESSAGE BUILDER ==================== */
@@ -1009,8 +1007,11 @@ document.addEventListener('DOMContentLoaded', function() {
   var yearEl = document.getElementById('current-year');
   if (yearEl) yearEl.textContent = new Date().getFullYear();
 
-  var gmapsBtn = document.getElementById('google-maps-profile-link');
-  if (gmapsBtn) gmapsBtn.href = GOOGLE_MAPS_REVIEW_URL;
+  var gmapsProfileBtn = document.getElementById('google-maps-profile-link');
+  if (gmapsProfileBtn) gmapsProfileBtn.href = GOOGLE_MAPS_REVIEW_URL;
+
+  var gmapsReviewCta = document.getElementById('google-maps-review-cta');
+  if (gmapsReviewCta) gmapsReviewCta.href = GOOGLE_MAPS_REVIEW_URL;
 
   var activeTheme = document.documentElement.getAttribute('data-theme') || 'dark';
   updateThemeIcons(activeTheme);
@@ -1024,4 +1025,5 @@ document.addEventListener('DOMContentLoaded', function() {
 
   initScrollEffects();
   initSnowfall();
+  initGooglePlacesReviews();
 });
