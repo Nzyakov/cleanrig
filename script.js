@@ -1179,4 +1179,26 @@ document.addEventListener('DOMContentLoaded', () => {
   initSnow();
   initScrollEffects();
   loadGoogleReviews();
+
+  // Плавный скролл по якорям без добавления #hash в адресную строку
+  document.querySelectorAll('a[href^="#"]').forEach((link) => {
+    link.addEventListener('click', (e) => {
+      const hash = link.getAttribute('href');
+      if (!hash || hash === '#') return;
+      const target = document.querySelector(hash);
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth' });
+      }
+    });
+  });
+
+  // Очистка /index.html, #hash и ?service=... из адресной строки
+  if (
+    window.location.pathname.endsWith('/index.html') ||
+    window.location.hash ||
+    window.location.search
+  ) {
+    history.replaceState(null, '', '/');
+  }
 });
