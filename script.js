@@ -8,6 +8,9 @@ const GOOGLE_PLACES_CONFIG = {
   placeId: 'ChIJi19sRADjE0cRUkDwzh5SmpI'
 };
 
+const REVIEWS_CACHE_KEY = 'cleanrig-google-reviews-v1';
+const REVIEWS_CACHE_TTL_MS = 6 * 60 * 60 * 1000;
+
 const SERVICE_PRICES = {
   build: { now: 800, old: 1200, isFrom: true },
   clean: { now: 450, old: 600, isFrom: true },
@@ -410,7 +413,7 @@ const translations = {
 
     build_bc: 'Збірка ПК на замовлення',
     build_h1: 'Збірка ПК на замовлення та апгрейд комп’ютера в Остраві',
-    build_lead: 'Зберу ігровий або робочий комп’ютер точно під ваш бюджет. Комплектующие ви замовляете самі на своє ім’я з повною гарантією магазину, а від мене отримуєте акуратний кабель-менеджмент, налаштований BIOS и перевірену систему.',
+    build_lead: 'Зберу ігровий або робочий комп’ютер точно під ваш бюджет. Комплектуючі ви замовляєте самі на своє ім’я з повною гарантією магазину, а від мене отримуєте акуратний кабель-менеджмент, налаштований BIOS і перевірену систему.',
     build_c1_title: 'Що входить у повну збірку',
     build_c1_li1: 'Безкоштовний підбір конфігурації та перевірка сумісності деталей',
     build_c1_li2: 'Акуратний монтаж материнської плати, CPU, кулера, ОЗП і відеокарти',
@@ -424,7 +427,7 @@ const translations = {
     build_c2_li4: 'Перенесення системи та особистих файлів без втрати даних',
     build_c3_title: 'Прозора купівля та вартість',
     build_c3_p1: 'Святкова ціна збірки: від 800 Kč (замість 1 200 Kč).',
-    build_c3_p2: 'Комплектуючі ви купуєте напряму (наприклад, в Alza.cz або Datart.cz) — чек і гарантія оформлені на вас.',
+    build_c3_p2: 'Комплектуючі ви купуєте напряму (наприклад, в Alza.cz або Datart.cz) — чек і гарантия оформлені на вас.',
     build_c3_p3: 'Видача в Остраві (Poruba, Ostrava-Jih, центр та околиці) зазвичай за 1–2 дні після отримання деталей.',
 
     os_bc: 'Встановлення Windows і ремонт',
@@ -549,7 +552,7 @@ const translations = {
     faq_a1: 'Большинство заказов выполняем за 1–2 дня. Точную стоимость и время выдачи согласуем заранее до начала работы.',
     faq_q2: 'Получу ли я фотоотчёт в процессе чистки или сборки?',
     faq_a2: 'Да, к каждому обслуживанию автоматически отправляем фото состояния «до и после» в WhatsApp или Telegram, включая результаты стресс-тестов OCCT.',
-    faq_q3: 'Как понять, что ноутбуку пора на чистку и замену термопасты?',
+    faq_q3: 'Как понять, что ноутбуку пора на чищення и замену термопасты?',
     faq_a3: 'Основные признаки — шумный вентилятор даже без нагрузки, горячая клавиатура, просадки FPS в играх или внезапное выключение под нагрузкой.',
     faq_q4: 'Останутся ли мои данные в безопасности при сервисе или ускорении ПК?',
     faq_a4: 'При аппаратной чистке диск не форматируется. При чистой установке Windows или замене диска на SSD мы заранее делаем резервную копию ваших файлов.',
@@ -634,11 +637,11 @@ const translations = {
     build_c2_title: 'Апгрейд старого ПК или ноутбука',
     build_c2_li1: 'Замена медленного HDD на быстрый NVMe / SATA SSD накопитель',
     build_c2_li2: 'Увеличение объёма оперативной памяти RAM',
-    build_c2_li3: 'Замена видеокарти, блока питания или перенос в новый корпус',
+    build_c2_li3: 'Замена видеокарты, блока питания или перенос в новый корпус',
     build_c2_li4: 'Перенос системы и личных файлов без потери данных',
     build_c3_title: 'Прозрачная покупка и стоимость',
     build_c3_p1: 'Праздничная цена сборки: от 800 Kč (вместо 1 200 Kč).',
-    build_c3_p2: 'Комплектующие вы покупаете напрямую (наприклад, в Alza.cz или Datart.cz) — чек и гарантия оформлены на вас.',
+    build_c3_p2: 'Комплектующие вы покупаете напрямую (например, в Alza.cz или Datart.cz) — чек и гарантия оформлені на вас.',
     build_c3_p3: 'Выдача в Остраве (Poruba, Ostrava-Jih, центр и окрестности) обычно за 1–2 дня после получения деталей.',
 
     os_bc: 'Установка Windows и ремонт',
@@ -883,23 +886,23 @@ function initScrollEffects() {
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
-// Reveal elements on scroll
-const revealEls = document.querySelectorAll('.reveal');
-if ('IntersectionObserver' in window) {
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-visible', 'visible', 'active', 'in-view');
-          observer.unobserve(entry.target);
-        }
-      });
-    },
-    { threshold: 0.08 }
-  );
-  revealEls.forEach((el) => observer.observe(el));
-} else {
-  revealEls.forEach((el) => el.classList.add('is-visible', 'visible', 'active', 'in-view'));
+  const revealEls = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible', 'visible', 'active', 'in-view');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.08 }
+    );
+    revealEls.forEach((el) => observer.observe(el));
+  } else {
+    revealEls.forEach((el) => el.classList.add('is-visible', 'visible', 'active', 'in-view'));
+  }
 }
 
 /* ==================== 6. MESSAGE BUILDER & CALCULATOR ==================== */
@@ -1046,16 +1049,77 @@ function escapeHtml(str) {
     .replace(/'/g, '&#39;');
 }
 
-async function loadGoogleReviews() {
+function renderGoogleReviews(data) {
   const openingState = document.getElementById('google-opening-state');
   const liveList = document.getElementById('google-reviews-live-list');
   const ratingPill = document.getElementById('google-rating-pill');
   const avgValEl = document.getElementById('avg-rating-value');
   const avgCountEl = document.getElementById('avg-rating-count');
 
+  if (!liveList || !data) return;
+
+  const reviews = Array.isArray(data.reviews) ? data.reviews : [];
+  if (reviews.length === 0) return;
+
+  if (ratingPill && avgValEl && avgCountEl && typeof data.rating === 'number') {
+    avgValEl.textContent = data.rating.toFixed(1);
+    avgCountEl.textContent = `(${data.userRatingCount || reviews.length})`;
+    ratingPill.classList.remove('hidden');
+  }
+
+  liveList.innerHTML = reviews
+    .slice(0, 6)
+    .map((rev) => {
+      const author = rev.authorAttribution?.displayName || 'Google User';
+      const photo = rev.authorAttribution?.photoUri || '';
+      const starsCount = Math.max(1, Math.min(5, Math.round(rev.rating || 5)));
+      const stars = '★'.repeat(starsCount) + '☆'.repeat(5 - starsCount);
+      const relTime = rev.relativePublishTimeDescription || '';
+      const text = rev.text?.text || rev.originalText?.text || '';
+      const avatarHtml = photo
+        ? `<img src="${escapeHtml(photo)}" alt="${escapeHtml(author)}" loading="lazy" />`
+        : escapeHtml(author.charAt(0).toUpperCase());
+
+      return `
+        <article class="card review-card">
+          <div class="review-head" style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px;">
+            <div style="display:flex;align-items:center;gap:10px;">
+              <div class="review-avatar" style="width:36px;height:36px;border-radius:50%;background:var(--accent-soft);color:var(--accent-bright);display:flex;align-items:center;justify-content:center;font-weight:700;overflow:hidden;">
+                ${avatarHtml}
+              </div>
+              <div>
+                <div style="font-weight:600;font-size:14px;">${escapeHtml(author)}</div>
+                <div class="mono" style="font-size:11px;color:var(--text-muted);">${escapeHtml(relTime)}</div>
+              </div>
+            </div>
+            <div class="star-gold mono" style="font-size:14px;">${stars}</div>
+          </div>
+          <p style="font-size:14px;color:var(--text-muted);line-height:1.6;">${escapeHtml(text)}</p>
+        </article>
+      `;
+    })
+    .join('');
+
+  if (openingState) openingState.classList.add('hidden');
+  liveList.classList.remove('hidden');
+}
+
+async function loadGoogleReviews() {
+  const liveList = document.getElementById('google-reviews-live-list');
   if (!liveList || !GOOGLE_PLACES_CONFIG.apiKey || !GOOGLE_PLACES_CONFIG.placeId) {
     return;
   }
+
+  try {
+    const cachedRaw = localStorage.getItem(REVIEWS_CACHE_KEY);
+    if (cachedRaw) {
+      const cached = JSON.parse(cachedRaw);
+      if (cached && Date.now() - cached.timestamp < REVIEWS_CACHE_TTL_MS && cached.data) {
+        renderGoogleReviews(cached.data);
+        return;
+      }
+    }
+  } catch (e) {}
 
   try {
     const endpoint = `https://places.googleapis.com/v1/places/${encodeURIComponent(GOOGLE_PLACES_CONFIG.placeId)}`;
@@ -1068,54 +1132,16 @@ async function loadGoogleReviews() {
 
     if (!response.ok) return;
     const data = await response.json();
-    const reviews = Array.isArray(data.reviews) ? data.reviews : [];
 
-    if (reviews.length === 0) return;
+    try {
+      localStorage.setItem(
+        REVIEWS_CACHE_KEY,
+        JSON.stringify({ timestamp: Date.now(), data })
+      );
+    } catch (e) {}
 
-    if (ratingPill && avgValEl && avgCountEl && typeof data.rating === 'number') {
-      avgValEl.textContent = data.rating.toFixed(1);
-      avgCountEl.textContent = `(${data.userRatingCount || reviews.length})`;
-      ratingPill.classList.remove('hidden');
-    }
-
-    liveList.innerHTML = reviews
-      .slice(0, 6)
-      .map((rev) => {
-        const author = rev.authorAttribution?.displayName || 'Google User';
-        const photo = rev.authorAttribution?.photoUri || '';
-        const starsCount = Math.max(1, Math.min(5, Math.round(rev.rating || 5)));
-        const stars = '★'.repeat(starsCount) + '☆'.repeat(5 - starsCount);
-        const relTime = rev.relativePublishTimeDescription || '';
-        const text = rev.text?.text || rev.originalText?.text || '';
-        const avatarHtml = photo
-          ? `<img src="${escapeHtml(photo)}" alt="${escapeHtml(author)}" loading="lazy" />`
-          : escapeHtml(author.charAt(0).toUpperCase());
-
-        return `
-          <article class="card review-card">
-            <div class="review-head" style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px;">
-              <div style="display:flex;align-items:center;gap:10px;">
-                <div class="review-avatar" style="width:36px;height:36px;border-radius:50%;background:var(--accent-soft);color:var(--accent-bright);display:flex;align-items:center;justify-content:center;font-weight:700;overflow:hidden;">
-                  ${avatarHtml}
-                </div>
-                <div>
-                  <div style="font-weight:600;font-size:14px;">${escapeHtml(author)}</div>
-                  <div class="mono" style="font-size:11px;color:var(--text-muted);">${escapeHtml(relTime)}</div>
-                </div>
-              </div>
-              <div class="star-gold mono" style="font-size:14px;">${stars}</div>
-            </div>
-            <p style="font-size:14px;color:var(--text-muted);line-height:1.6;">${escapeHtml(text)}</p>
-          </article>
-        `;
-      })
-      .join('');
-
-    if (openingState) openingState.classList.add('hidden');
-    liveList.classList.remove('hidden');
-  } catch (err) {
-    // При сетевой ошибке или отсутствии ключа оставляем стандартный блок открытия
-  }
+    renderGoogleReviews(data);
+  } catch (err) {}
 }
 
 /* ==================== 8. INITIALIZATION ==================== */
@@ -1133,7 +1159,6 @@ document.addEventListener('DOMContentLoaded', () => {
   } catch (e) {}
   setLanguage(savedLang);
 
-  // Автовыбор услуги при переходе с подстраниц (?service=clean#contact и т.д.)
   const urlParams = new URLSearchParams(window.location.search);
   const preselectedService = urlParams.get('service');
   if (preselectedService && SERVICE_PRICES[preselectedService]) {
