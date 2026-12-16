@@ -868,11 +868,18 @@ function initScrollEffects() {
     }
 
     let currentSection = '';
-    for (let i = 0; i < sections.length; i++) {
-      const sec = document.getElementById(sections[i]);
-      if (sec) {
-        const top = sec.offsetTop - 140;
-        if (y >= top) currentSection = sections[i];
+    const isAtBottom =
+    window.innerHeight + Math.ceil(y) >= document.documentElement.scrollHeight - 24;
+
+    if (isAtBottom) {
+    currentSection = sections[sections.length - 1];
+    } else {
+      for (let i = 0; i < sections.length; i++) {
+        const sec = document.getElementById(sections[i]);
+        if (sec) {
+          const top = sec.offsetTop - 160;
+          if (y >= top) currentSection = sections[i];
+        }
       }
     }
 
