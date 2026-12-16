@@ -42,7 +42,7 @@ var translations = {
     hero_badge: 'Ostrava • Hotovo zpravidla do 1–2 dnů',
     hero_festive_badge: 'Vánoční ceník platí právě teď',
     hero_title: 'Skládání PC pod stromeček, čištění notebooků a servis elektroniky',
-    hero_subtitle: 'Pečlivý cable management, hloubkové čištění chlazení a diagnostika multimetrem v Ostravě. Z průběhu práce posílám fotodokumentaci „před a po“ a komponenty objednáváte přímo na své jméno s plnou zárukou.',
+    hero_subtitle: 'Pečlivý cable management, hloubkové čištění chlazení a diagnostika v Ostravě. Z průběhu práce posílám fotodokumentaci „před a po“ a komponenty objednáváte přímo na své jméno s plnou zárukou.',
     hero_btn_wa: 'Napsat na WhatsApp / Telegram',
     hero_btn_price: 'Vánoční ceník služeb',
 
@@ -181,7 +181,7 @@ var translations = {
     hero_badge: 'Ostrava • Термін зазвичай 1–2 дні',
     hero_festive_badge: 'Новорічні знижки вже діють',
     hero_title: 'Збірка ПК під ялинку, чищення ноутбуків та ремонт електроніки',
-    hero_subtitle: 'Акуратний кабель-менеджмент, глибоке чищення охолодження та діагностика мультиметром в Остраві. У процесі роботи надсилаю фотозвіт «до і після», а комплектуючі ви замовляєте напряму на своє ім’я з повною гарантією.',
+    hero_subtitle: 'Акуратний кабель-менеджмент, глибоке чищення охолодження та діагностика в Остраві. У процесі роботи надсилаю фотозвіт «до і після», а комплектуючі ви замовляєте напряму на своє ім’я з повною гарантією.',
     hero_btn_wa: 'Написати у WhatsApp / Telegram',
     hero_btn_price: 'Новорічний прайс-лист',
 
@@ -320,7 +320,7 @@ var translations = {
     hero_badge: 'Ostrava • Срок обычно 1–2 дня',
     hero_festive_badge: 'Новогодние скидки уже действуют',
     hero_title: 'Сборка ПК под ёлку, чистка ноутбуков и ремонт электроники',
-    hero_subtitle: 'Аккуратный кабель-менеджмент, глубокая чистка охлаждения и диагностика мультиметром в Остраве. В процессе работы присылаю фотоотчёт «до и после», а комплектующие вы покупаете напрямую на своё имя с полной гарантией.',
+    hero_subtitle: 'Аккуратный кабель-менеджмент, глубокая чистка охлаждения и диагностика в Остраве. В процессе работы присылаю фотоотчёт «до и после», а комплектующие вы покупаете напрямую на своё имя с полной гарантией.',
     hero_btn_wa: 'Написать в WhatsApp / Telegram',
     hero_btn_price: 'Новогодний прайс-лист',
 
